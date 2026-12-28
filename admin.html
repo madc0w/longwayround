@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story editor · The Long Way Round</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#252c23;--paper:#f8f4e9;--line:#d5cfc0;--rust:#a43d21;--muted:#655f55}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+header,main{width:min(1100px,93%);margin:auto}
+header,.row,nav,.links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header{padding:21px 0;border-bottom:1px solid var(--line)}
+.brand,h1,h2{font:normal 30px/1.15 Georgia,serif;letter-spacing:-.04em;margin:0}
+.brand em{color:var(--rust)}
+h1{font-size:clamp(34px,5vw,47px);overflow-wrap:anywhere}
+h2{font-size:26px;margin:32px 0 12px}
+a,button{color:var(--ink);cursor:pointer}
+a{text-underline-offset:4px}
+button,input,textarea,select{font:inherit;color:inherit}
+button,select,input{border-radius:8px;padding:9px 13px;border:1px solid var(--line);background:#fffdf7;max-width:100%}
+button:hover,a:hover{color:var(--rust)}
+button.primary{background:var(--ink);color:var(--paper);border-radius:24px;padding:11px 20px;border:none}
+button.primary:hover{background:var(--rust)}
+button:disabled{opacity:.5;cursor:default}
+button.plain{background:none;border:none;color:var(--rust);padding:6px}
+nav{gap:20px}
+nav button{padding:17px 0 12px;background:none;border:0;border-bottom:3px solid transparent;border-radius:0}
+nav [aria-pressed=true]{border-color:var(--rust);color:var(--rust)}
+#status,small,.hint{color:var(--muted);font-size:14px}
+#status{padding:12px 0;overflow-wrap:anywhere}
+#status.error{color:var(--rust);font-weight:600}
+#layout{display:grid;grid-template-columns:215px minmax(0,1fr);gap:clamp(22px,5vw,65px);margin:18px 0 80px}
+aside{border-right:1px solid var(--line);padding-right:18px}
+aside button{display:block;width:100%;text-align:left;background:none;border:0;overflow-wrap:anywhere}
+aside [aria-pressed=true]{background:#e9dfce;color:var(--rust);font-weight:600}
+#panel{max-width:760px;min-width:0}
+.eyebrow,label span{display:block;font:bold 11px/1.6 system-ui;letter-spacing:.13em;text-transform:uppercase;color:var(--rust);margin:0 0 7px}
+label{display:block;margin:18px 0}
+textarea{display:block;width:100%;font:18px/1.55 Georgia,serif;background:#fffdf8;border:1px solid var(--line);border-radius:8px;padding:13px 15px;resize:vertical;min-height:84px;field-sizing:content}
+:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+.links{margin-top:19px}
+.links select{flex:1}
+.links+label{margin-top:9px}
+hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+#panel p{margin:8px 0 15px}
+#panel .prose{font:20px/1.65 Georgia,serif;overflow-wrap:anywhere;margin:18px 0}
+#mobile{display:none}
+#savebar{border-top:1px solid var(--line);padding:20px 0}
+#savebar small{max-width:560px}
+dialog{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:14px;max-width:min(420px,95vw);padding:24px}
+dialog h2{margin:0}
+dialog input{width:100%}
+dialog::backdrop{background:#24271f66}
+[hidden]{display:none!important}
+@media(max-width:700px){#layout{display:block;margin-top:8px}aside{display:none}#mobile:not([hidden]){display:flex;gap:10px;margin-bottom:22px}#mobile select{flex:1}nav{gap:15px}header{padding:15px 0}.brand{font-size:25px}header .row{width:100%}textarea{font-size:17px}nav button{font-size:14px}#status{padding:5px 0 14px}button{padding:9px}}
+</style>
+<header><div class="brand">The Long Way <em>Round</em></div><div class="row"><a href="./index.html" target="_blank" rel="noopener">Open reader ↗</a><button class="primary" data-save>Download story.js</button></div></header>
+<main>
+<div class="row"><nav aria-label="Story editor"><button>Characters</button><button>Story structure</button><button>Preview</button></nav><div id="status" role="status">Loading story.js…</div></div>
+<div id="layout"><aside></aside><div><div id="mobile"></div><section id="panel"></section>
+<div id="savebar" class="row"><small>Edits stay in this tab. Download the file and replace story.js beside index.html to update the reader.</small><button class="primary" data-save>Download story.js</button></div></div></div>
+</main>
+<dialog><form><h2 id="prompt"></h2><p id="note"></p><label><span>Character name</span><input id="name" required></label><div class="row"><button type="button" id="cancel">Cancel</button><button class="primary" id="accept">Save</button></div></form></dialog>
+<script src="./story.js"></script>
+<script>
+'use strict';
+const q=s=>document.querySelector(s), panel=q('#panel'),state=q('#status');
+const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+function add(parent,tag,text,cls){const e=make(tag,text,cls);parent.append(e);return e}
+function button(parent,text,fn,cls){const b=add(parent,'button',text,cls);b.type='button';b.onclick=fn;return b}
+function row(parent=panel){return add(parent,'div',null,'row')}
+function status(text,error=false){state.textContent=text;state.className=error?'error':''}
+let draft,tab=0,selected=0,dirty=false;
+function readSource(){
+ return {acts:takes.map(t=>({...t})),again:replay,cast:Object.entries(story).map(([name,[lines,edges]])=>({name,lines:[...lines],links:Object.entries(edges).map(([to,text])=>({to,text}))}))}
+}
+function change(){dirty=true;status('Unsaved edits')}
+function field(title,value,update,rows=3){
+ const label=add(panel,'label');add(label,'span',title);
+ const area=add(label,'textarea');area.value=value;area.rows=rows;
+ area.oninput=()=>{update(area.value);change()};
+ return area
+}
+function picker(parent,names,current,fn){
+ const s=add(parent,'select');s.setAttribute('aria-label','Select character');
+ for(const n of names)s.add(new Option(n,n));s.value=current;s.onchange=()=>fn(s.value);return s
+}
+function rename(person,name){
+ const old=person.name;person.name=name;
+ for(const c of draft.cast)for(const link of c.links)if(link.to===old)link.to=name;
+}
+function editName(person){
+ const dialog=q('dialog'),input=q('#name');
+ q('#prompt').textContent=person?'Rename character':'Add character';
+ q('#note').textContent=person?'Links will follow the new name. Edit references in the prose separately.':'Add passages and outgoing links here. Give another character a link to this one, too.';
+ input.value=person?.name||'';input.setCustomValidity('');input.oninput=()=>input.setCustomValidity('');
+ q('#cancel').onclick=()=>dialog.close();
+ q('form').onsubmit=e=>{
+   e.preventDefault();const name=input.value.trim();
+   if(!name||name==='__proto__'||draft.cast.some(c=>c!==person&&c.name.toLowerCase()===name.toLowerCase())){
+     input.setCustomValidity('Choose a unique, nonempty character name.');input.reportValidity();return
+   }
+   if(person)rename(person,name);
+   else selected=draft.cast.push({name,lines:draft.acts.map(()=>''),links:[]})-1;
+   dialog.close();change();render();input.value=''
+ };
+ dialog.showModal();input.focus();input.select()
+}
+function character(){
+ const cast=draft.cast,c=cast[selected];
+ add(panel,'div','Story editor · Character','eyebrow');
+ const heading=row();add(heading,'h1',c.name);button(heading,'Rename',()=>editName(c));
+ const incoming=cast.filter(p=>p.links.some(l=>l.to===c.name)).map(p=>p.name);
+ add(panel,'p','Incoming from '+(incoming.join(', ')||'no characters yet'),'hint');
+ add(panel,'h2','Passages');
+ c.lines.forEach((v,i)=>field('Take '+(i+1),v,t=>c.lines[i]=t));
+ add(panel,'hr');
+ add(panel,'h2','Outgoing links');
+ add(panel,'p','Each transition appears just before the next character’s passage.','hint');
+ c.links.forEach((l,i)=>{
+   const bar=add(panel,'div',null,'links');add(bar,'span',c.name+' →');
+   const choices=cast.map(p=>p.name).filter(n=>n!==c.name&&!c.links.some(other=>other!==l&&other.to===n));
+   const dest=picker(bar,choices,l.to,n=>{l.to=n;change();characterRefresh()});
+   dest.setAttribute('aria-label','Destination '+(i+1));
+   button(bar,'Remove',()=>{if(!l.text||confirm('Remove the link to '+l.to+' and its sentence?')){c.links.splice(i,1);change();characterRefresh()}},'plain');
+   field('Transition to '+l.to,l.text,t=>l.text=t,2)
+ });
+ const remaining=cast.find(p=>p!==c&&!c.links.some(l=>l.to===p.name));
+ if(remaining)button(panel,'+ Add link',()=>{c.links.push({to:remaining.name,text:''});change();characterRefresh();[...panel.querySelectorAll('textarea')].at(-1).focus()});
+ if(cast.length>2){add(panel,'hr');button(panel,'Remove character',()=>{
+   if(!confirm('Remove '+c.name+', all their passages and every link to or from them?'))return;
+   cast.splice(selected,1);for(const p of cast)p.links=p.links.filter(l=>l.to!==c.name);
+   selected=Math.min(selected,cast.length-1);change();render()
+ },'plain')}
+}
+function characterRefresh(){panel.replaceChildren();character()}
+function structure(){
+ add(panel,'div','Story editor · Structure','eyebrow');add(panel,'h1','Story structure');
+ add(panel,'p','Each take is one block of the story. The reader visits every character before the closing paragraph.','hint');
+ draft.acts.forEach((t,i)=>{
+   add(panel,'hr');const bar=row();add(bar,'h2','Take '+(i+1));
+   if(i>0)button(bar,'Remove take',()=>{
+     if(!confirm('Remove this take and its passage for every character?'))return;
+     draft.acts.splice(i,1);draft.cast.forEach(c=>c.lines.splice(i,1));change();render()
+   },'plain');
+   field('Opening',t.open,v=>t.open=v);
+   field('Cue',t.cue,v=>t.cue=v);
+   if(!i)add(panel,'p','The reader appends the first speaker’s name and a full stop to this cue. On later cycles it adds the previous speaker’s name and “to get things going.”','hint');
+   field('Closing',t.close,v=>t.close=v)
+ });
+ button(panel,'+ Add take',()=>{
+   draft.acts.push({open:'',cue:'',close:''});draft.cast.forEach(c=>c.lines.push(''));change();render();
+   [...panel.querySelectorAll('textarea')].at(-4).focus()
+ });
+ add(panel,'hr');add(panel,'h2','Return to the beginning');field('Before the next cycle',draft.again,v=>draft.again=v)
+}
+// The exported script has the same three bindings as the reader's input.
+// JSON quoting keeps punctuation, quotes, backslashes and newlines intact.
+function data(){
+ const acts=draft.acts.map(t=>({...t}));
+ if(!/\s$/.test(acts[0].cue))acts[0].cue+=' ';
+ return {takes:acts,replay:draft.again,story:Object.fromEntries(draft.cast.map(c=>[c.name,[c.lines,Object.fromEntries(c.links.map(l=>[l.to,l.text]))]]))}
+}
+function serialize(){
+ return Object.entries(data()).map(([key,v])=>'const '+key+' = '+JSON.stringify(v,null,2)+';').join('\n\n')+'\n'
+}
+// Check routes from each possible last speaker, including the boundary between takes.
+function route(last,random=false){
+ const cast=draft.cast, map=new Map(cast.map(c=>[c.name,c.links.map(l=>l.to)]));
+ const used=new Set(),path=[];let budget=250000;
+ function search(from){
+   if(path.length===cast.length)return true;
+   if(--budget<0)throw Error('Route check exceeded its limit. Try adding links.');
+   const choices=from===null?[...map.keys()]:map.get(from).filter(n=>!used.has(n));
+   if(random)for(let i=choices.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[choices[i],choices[j]]=[choices[j],choices[i]]}
+   for(const name of choices){
+     path.push(name);used.add(name);
+     if(search(name))return true;
+     path.pop();used.delete(name)
+   }
+   return false
+ }
+ if(!search(last))throw Error('No complete route after '+last+'. Check outgoing links or add another path.');
+ return path
+}
+function validate(){
+ const need=(v,where)=>{if(!v.trim())throw Error('Missing text in '+where+'.')};
+ for(const [i,t] of draft.acts.entries())for(const k of ['open','cue','close'])need(t[k],'take '+(i+1)+' · '+k);
+ need(draft.again,'the return to the beginning');
+ for(const c of draft.cast){
+   c.lines.forEach((v,i)=>need(v,c.name+' · take '+(i+1)));
+   if(!c.links.length)throw Error(c.name+' needs an outgoing link.');
+   for(const l of c.links){
+     if(!draft.cast.some(p=>p.name===l.to))throw Error('Unknown character '+l.to);
+     need(l.text,c.name+' → '+l.to)
+   }
+ }
+ for(const c of draft.cast)route(c.name)
+}
+function preview(){
+ add(panel,'div','Story editor · Current draft','eyebrow');const bar=row();add(bar,'h1','Preview');
+ button(bar,'New route',render);
+ try{validate()}catch(e){add(panel,'p',e.message);return}
+ const d=data(),body=add(panel,'article');let last=null,round=0;
+ const more=button(panel,'More',append,'primary');
+ function append(){
+   const path=route(last,true),act=round%d.takes.length,t=d.takes[act];
+   const p=text=>add(body,'p',text,'prose');
+   const start=add(body,'h2','Take '+(act+1));
+   if(round&&!act)p(d.replay);
+   p(t.open);p(t.cue+(!round?path[0]+'.':!act?last+' to get things going.':''));
+   for(const name of path){
+     p((last===null?'':d.story[last][1][name]+' ')+d.story[name][0][act]);
+     last=name
+   }
+   p(t.close);
+   if(round++)start.scrollIntoView({block:'start'})
+ }
+ append()
+}
+function render(){
+ const side=q('aside'),mobile=q('#mobile');
+ side.replaceChildren();mobile.replaceChildren();panel.replaceChildren();
+ side.hidden=mobile.hidden=tab!==0;
+ q('#layout').style.gridTemplateColumns=tab?'1fr':'';
+ document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',String(tab===i)));
+ if(!tab){
+   add(side,'div',draft.cast.length+' characters','eyebrow');
+   const choose=i=>{selected=i;render();window.scrollTo(0,0)};
+   draft.cast.forEach((c,i)=>button(side,c.name,()=>choose(i)).setAttribute('aria-pressed',String(i===selected)));
+   picker(mobile,draft.cast.map(c=>c.name),draft.cast[selected].name,n=>choose(draft.cast.findIndex(c=>c.name===n)));
+   for(const parent of [side,mobile])button(parent,'+ Add character',()=>editName(null),'plain');
+   character()
+ }else if(tab===1)structure();else preview()
+}
+function download(){
+ try{
+   validate();
+   const url=URL.createObjectURL(new Blob([serialize()],{type:'text/javascript;charset=utf-8'}));
+   const a=add(document.body,'a');a.href=url;a.download='story.js';a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),60000);dirty=false;status('Download requested · Live story unchanged')
+ }catch(e){status(e.message,true);state.scrollIntoView({block:'center'})}
+}
+try{
+ draft=readSource();
+ document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{tab=i;render()});
+ document.querySelectorAll('[data-save]').forEach(b=>b.onclick=download);
+ window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue=true}});
+ render();status('Loaded from story.js')
+}catch(e){
+ status('Could not open the editor. Check that story.js is in the same folder. '+e.message,true);
+ document.querySelectorAll('button').forEach(b=>b.disabled=true)
+}
+</script>
+</html>
