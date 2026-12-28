@@ -1,25 +1,4 @@
-// One recording in three takes. Each take has a question and a closing beat.
-// "first" is the first speaker. Subsequent takes continue along the same graph.
-const takes = [
- {
- open: "On the way back from the registry office, the number nine pulled in outside the bakery. Before anybody could get off, May gathered up her wedding dress, stood in the aisle and addressed the driver and the eleven guests. “Which of you was responsible for this marriage?”",
- cue: "Tom, her new husband, held up a little tape recorder. “Let’s start with the day May and I met, six years ago on this very bus. What do you remember about that Tuesday?” He pressed RECORD and handed it to ",
- close: "Tom stopped the tape. “Hang on. I’ve spent six years telling people the number nine broke down. How come nobody’s mentioned what was wrong with it?”"
- },
- {
- open: "“It did break down,” said Bert from the driver’s seat. “I’ve got the paperwork.” Nobody made a move to get off.",
- cue: "“All right,” said the bride. “Whose idea was it to keep us on that bus for nearly an hour?” The red light came on again.",
- close: "For a little while the only sound on the tape was the tick of the engine cooling down. Then the bride said, “Tom, I think we’d better tell them about the umbrella.”"
- },
- {
- open: "“We got off together at the terminus,” said Tom. “And May left her umbrella on the seat. So of course we had to take the same bus the next morning to collect it.”",
- cue: "“And the next morning,” said May. “And the next. Now, be honest. When did you realise I’d been leaving it there on purpose?”",
- close: "“There’s one thing I never did find out,” said May, turning to Rose. “I was earning four pounds a week. How on earth did you keep me in umbrellas, Mum?” Rose’s answer came through quite clearly on the tape, just before the laughter drowned out everything else. “Wholesale, darling.”"
- }
-];
-const replay="At every anniversary supper they played the wedding tape. After the original tape wore out, the whole wedding party took to performing it live, right down to passing the dead machine from hand to hand. They remembered every word and disagreed violently about the order.";
-// Each character has one recollection per take and three directed handoffs.
-// A handoff ends with the next speaker in possession of the recorder.
+// Each character has a rotating list of passages and a map of transitions.
 const story={
  Vera:[
  ["“I was coming back from my accordion lesson. May was in the front seat with a wet umbrella between her knees. Every time we turned left, a little river ran down the aisle.”",

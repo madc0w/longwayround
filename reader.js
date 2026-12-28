@@ -52,23 +52,14 @@ function plan(){
 }
 function more(){
  const path=plan(), block=document.createDocumentFragment();
- const act=round%takes.length, take=takes[act];
- function paragraph(text){
+ for(const x of path){
+   const lines=story[x][0];
+   const bridge=tail===null?'':story[tail][1][x]+' ';
    const p=document.createElement('p');
-   p.textContent=text;
+   p.textContent=bridge+lines[round%lines.length];
    block.append(p);
- }
- if(round && !act)paragraph(replay);
- paragraph(take.open);
- if(round===0)paragraph(take.cue+path[0]+'.');
- else if(act===0)paragraph(take.cue+tail+' to get things going.');
- else paragraph(take.cue);
- for(const [i,x] of path.entries()){
-   const bridge=i===0&&round===0?'':story[tail][1][x]+' ';
-   paragraph(bridge+story[x][0][act]);
    tail=x;
  }
- paragraph(take.close);
  const first=block.firstChild;
  $('#copy').append(block);
  if(round===0)house(names.indexOf(path[0])%6);
