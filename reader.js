@@ -31,12 +31,12 @@ function house(active){
 // Randomized depth-first search with backtracking finds a Hamiltonian path.
 // The first edge of every later block starts at the preceding block's tail.
 const names=Object.keys(story);
-let tail=null, previous=[], round=0;
+let tail=null, previous=[];
 function plan(){
  const path=[], seen=new Set();
  function visit(from){
    if(path.length===names.length)return true;
-   const options=from===null?names:Object.keys(story[from][1]);
+   const options=from===null?names:Object.keys(story[from].edges);
    const choices=options.filter(x=>!seen.has(x)).map(x=>({
      x, rank:Math.random()+(path.length<4&&previous.slice(-4).includes(x)?1:0)
    })).sort((a,b)=>a.rank-b.rank);
@@ -51,25 +51,25 @@ function plan(){
  return path;
 }
 function more(){
+ const opening=tail===null;
  const path=plan(), block=document.createDocumentFragment();
  for(const x of path){
-   const lines=story[x][0];
-   const bridge=tail===null?'':story[tail][1][x]+' ';
+   const bridge=tail===null?'':story[tail].edges[x]+' ';
    const p=document.createElement('p');
-   p.textContent=bridge+lines[round%lines.length];
+   p.textContent=bridge+story[x].text;
    block.append(p);
    tail=x;
  }
  const first=block.firstChild;
  $('#copy').append(block);
- if(round===0)house(names.indexOf(path[0])%6);
+ if(opening)house(names.indexOf(path[0])%6);
  else {first.tabIndex=-1;first.focus({preventScroll:true});first.scrollIntoView({block:'start'});}
- previous=path;round++;
+ previous=path;
 }
 $('#more').onclick=more;
 $('#shuffle').onclick=()=>{
  const old=previous[0];
- $('#copy').replaceChildren();tail=null;round=0;previous=[old];
+ $('#copy').replaceChildren();tail=null;previous=[old];
  more();window.scrollTo(0,0);
 };
 more();

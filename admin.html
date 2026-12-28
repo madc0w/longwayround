@@ -44,7 +44,7 @@ textarea{display:block;width:100%;font:18px/1.55 Georgia,serif;background:#fffdf
 .links+label{margin-top:9px}
 hr{border:none;border-top:1px solid var(--line);margin:26px 0}
 #panel p{margin:8px 0 15px}
-#panel .prose{font:20px/1.65 Georgia,serif;overflow-wrap:anywhere;margin:18px 0}
+#panel .prose{white-space:pre-line;font:20px/1.65 Georgia,serif;overflow-wrap:anywhere;margin:18px 0}
 #mobile{display:none}
 #savebar{border-top:1px solid var(--line);padding:20px 0}
 #savebar small{max-width:560px}
@@ -73,7 +73,7 @@ function row(parent=panel){return add(parent,'div',null,'row')}
 function status(text,error=false){state.textContent=text;state.className=error?'error':''}
 let draft,tab=0,selected=0,dirty=false;
 function readSource(){
- return {cast:Object.entries(story).map(([name,[lines,edges]])=>({name,lines:[...lines],links:Object.entries(edges).map(([to,text])=>({to,text}))}))}
+ return {cast:Object.entries(story).map(([name,{text,edges}])=>({name,text,links:Object.entries(edges).map(([to,text])=>({to,text}))}))}
 }
 function change(){dirty=true;status('Unsaved edits')}
 function field(title,value,update,rows=3){
@@ -93,7 +93,7 @@ function rename(person,name){
 function editName(person){
  const dialog=q('dialog'),input=q('#name');
  q('#prompt').textContent=person?'Rename character':'Add character';
- q('#note').textContent=person?'Links will follow the new name. Edit references in the prose separately.':'Add passages and outgoing links here. Give another character a link to this one, too.';
+ q('#note').textContent=person?'Links will follow the new name. Edit references in the prose separately.':'Add a scene and outgoing links here. Give another character a link to this one, too.';
  input.value=person?.name||'';input.setCustomValidity('');input.oninput=()=>input.setCustomValidity('');
  q('#cancel').onclick=()=>dialog.close();
  q('form').onsubmit=e=>{
@@ -102,7 +102,7 @@ function editName(person){
      input.setCustomValidity('Choose a unique, nonempty character name.');input.reportValidity();return
    }
    if(person)rename(person,name);
-   else selected=draft.cast.push({name,lines:[''],links:[]})-1;
+   else selected=draft.cast.push({name,text:'',links:[]})-1;
    dialog.close();change();render();input.value=''
  };
  dialog.showModal();input.focus();input.select()
@@ -113,22 +113,10 @@ function character(){
  const heading=row();add(heading,'h1',c.name);button(heading,'Rename',()=>editName(c));
  const incoming=cast.filter(p=>p.links.some(l=>l.to===c.name)).map(p=>p.name);
  add(panel,'p','Incoming from '+(incoming.join(', ')||'no characters yet'),'hint');
- add(panel,'h2','Passages');
- add(panel,'p','Each visit uses the next passage. After the last one, the first is used again.','hint');
- c.lines.forEach((v,i)=>{
-   field('Passage '+(i+1),v,t=>c.lines[i]=t);
-   if(c.lines.length>1)button(panel,'Remove passage '+(i+1),()=>{
-     if(c.lines[i]&&!confirm('Remove passage '+(i+1)+' for '+c.name+'?'))return;
-     c.lines.splice(i,1);change();characterRefresh()
-   },'plain')
- });
- button(panel,'+ Add passage',()=>{
-   c.lines.push('');change();characterRefresh();
-   panel.querySelectorAll('textarea')[c.lines.length-1].focus()
- });
+ field('Scene',c.text,t=>c.text=t,10);
  add(panel,'hr');
  add(panel,'h2','Outgoing links');
- add(panel,'p','Each transition appears just before the next character’s passage.','hint');
+ add(panel,'p','Each transition appears just before the next character’s scene.','hint');
  c.links.forEach((l,i)=>{
    const bar=add(panel,'div',null,'links');add(bar,'span',c.name+' →');
    const choices=cast.map(p=>p.name).filter(n=>n!==c.name&&!c.links.some(other=>other!==l&&other.to===n));
@@ -140,14 +128,14 @@ function character(){
  const remaining=cast.find(p=>p!==c&&!c.links.some(l=>l.to===p.name));
  if(remaining)button(panel,'+ Add link',()=>{c.links.push({to:remaining.name,text:''});change();characterRefresh();[...panel.querySelectorAll('textarea')].at(-1).focus()});
  if(cast.length>2){add(panel,'hr');button(panel,'Remove character',()=>{
-   if(!confirm('Remove '+c.name+', all their passages and every link to or from them?'))return;
+   if(!confirm('Remove '+c.name+', their scene and every link to or from them?'))return;
    cast.splice(selected,1);for(const p of cast)p.links=p.links.filter(l=>l.to!==c.name);
    selected=Math.min(selected,cast.length-1);change();render()
  },'plain')}
 }
 function characterRefresh(){panel.replaceChildren();character()}
 function data(){
- return Object.fromEntries(draft.cast.map(c=>[c.name,[c.lines,Object.fromEntries(c.links.map(l=>[l.to,l.text]))]]))
+ return Object.fromEntries(draft.cast.map(c=>[c.name,{text:c.text,edges:Object.fromEntries(c.links.map(l=>[l.to,l.text]))}]))
 }
 function serialize(){
  return 'const story = '+JSON.stringify(data(),null,2)+';\n'
@@ -174,7 +162,7 @@ function route(last,random=false){
 function validate(){
  const need=(v,where)=>{if(!v.trim())throw Error('Missing text in '+where+'.')};
  for(const c of draft.cast){
-   c.lines.forEach((v,i)=>need(v,c.name+' · passage '+(i+1)));
+   need(c.text,c.name+' · scene');
    if(!c.links.length)throw Error(c.name+' needs an outgoing link.');
    for(const l of c.links){
      if(!draft.cast.some(p=>p.name===l.to))throw Error('Unknown character '+l.to);
@@ -187,19 +175,19 @@ function preview(){
  add(panel,'div','Story editor · Current draft','eyebrow');const bar=row();add(bar,'h1','Preview');
  button(bar,'New route',render);
  try{validate()}catch(e){add(panel,'p',e.message);return}
- const d=data(),body=add(panel,'article');let last=null,round=0;
+ const d=data(),body=add(panel,'article');let last=null;
  const more=button(panel,'More',append,'primary');
  function append(){
+   const continuing=last!==null;
    const path=route(last,true);
    let start;
    for(const name of path){
-     const lines=d[name][0];
-     const bridge=last===null?'':d[last][1][name]+' ';
-     const p=add(body,'p',bridge+lines[round%lines.length],'prose');
+     const bridge=last===null?'':d[last].edges[name]+' ';
+     const p=add(body,'p',bridge+d[name].text,'prose');
      if(!start)start=p;
      last=name
    }
-   if(round++)start.scrollIntoView({block:'start'})
+   if(continuing)start.scrollIntoView({block:'start'})
  }
  append()
 }
