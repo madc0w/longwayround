@@ -131,7 +131,7 @@ function character(){
  field('Scene',c.text,t=>c.text=t,10);
  add(panel,'hr');
  add(panel,'h2','Outgoing links');
- add(panel,'p','Each transition appears just before the next character’s scene.','hint');
+ add(panel,'p','Transition text is optional. Leave it blank to go straight to the next scene.','hint');
  c.links.forEach((l,i)=>{
    const bar=add(panel,'div',null,'links');add(bar,'span',c.name+' →');
    const choices=cast.map(p=>p.name).filter(n=>n!==c.name&&!c.links.some(other=>other!==l&&other.to===n));
@@ -181,7 +181,6 @@ function validate(){
    if(!c.links.length)throw Error(c.name+' needs an outgoing link.');
    for(const l of c.links){
      if(!draft.cast.some(p=>p.name===l.to))throw Error('Unknown character '+l.to);
-     need(l.text,c.name+' → '+l.to)
    }
  }
  for(const c of draft.cast)route(c.name)
@@ -197,8 +196,8 @@ function preview(){
    const path=route(last,true);
    let start;
    for(const name of path){
-     const bridge=last===null?'':d[last].edges[name]+' ';
-     const p=add(body,'p',bridge+d[name].text,'prose');
+     const transition=last===null?'':d[last].edges[name]?.trim();
+     const p=add(body,'p',(transition?transition+' ':'')+d[name].text,'prose');
      if(!start)start=p;
      last=name
    }

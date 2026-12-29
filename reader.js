@@ -54,9 +54,9 @@ function more(){
  const opening=tail===null;
  const path=plan(), block=document.createDocumentFragment();
  for(const x of path){
-   const bridge=tail===null?'':story[tail].edges[x]+' ';
+   const transition=tail===null?'':story[tail].edges[x]?.trim();
    const p=document.createElement('p');
-   p.textContent=bridge+story[x].text;
+   p.textContent=(transition?transition+' ':'')+story[x].text;
    block.append(p);
    tail=x;
  }
