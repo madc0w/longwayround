@@ -1,0 +1,45 @@
+button.transition {
+  display:inline-flex;
+  position:relative;
+  vertical-align:middle;
+  align-items:center;
+  justify-content:center;
+  width:28px;
+  height:28px;
+  padding:0;
+  margin:-3px 4px 0 -4px;
+  border:none;
+  border-radius:50%;
+  color:#a43d21;
+  background:transparent;
+  cursor:pointer;
+}
+button.transition:focus-visible {outline:2px solid #a43d21;outline-offset:1px}
+button.transition[aria-expanded=true] {background:#a43d21;color:#fffaf0}
+.transition[aria-expanded=true] + .transition-text {
+  color:#442712;
+  background:#ffdf9a;
+  box-decoration-break:clone;
+  -webkit-box-decoration-break:clone;
+}
+.transition[aria-expanded=true]::after {
+  content:attr(aria-label);
+  position:absolute;
+  z-index:2;
+  bottom:calc(100% + 5px);
+  left:0;
+  box-sizing:border-box;
+  width:max-content;
+  max-width:min(280px,78vw);
+  white-space:normal;
+  overflow-wrap:anywhere;
+  padding:8px 12px;
+  border-radius:7px;
+  background:#252c23;
+  color:#fffaf0;
+  font:500 14px/1.4 system-ui,sans-serif;
+  text-align:left;
+  pointer-events:none;
+}
+.transition.below[aria-expanded=true]::after {bottom:auto;top:calc(100% + 5px)}
+#copy p, #panel .prose {scroll-margin-top:85px}

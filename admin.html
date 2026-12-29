@@ -56,6 +56,7 @@ dialog::backdrop{background:#24271f66}
 [hidden]{display:none!important}
 @media(max-width:700px){#layout{display:block;margin-top:8px}aside{display:none}#mobile:not([hidden]){display:flex;gap:10px;margin-bottom:22px}#mobile select{flex:1}nav{gap:15px}header{padding:15px 0}.brand{font-size:25px}header .row{width:100%}textarea{font-size:17px}nav button{font-size:14px}#status{padding:5px 0 14px}button{padding:9px}}
 </style>
+<link rel="stylesheet" href="transitions.css">
 <header><div class="brand">The Long Way <em>Round</em></div><div class="row"><a href="./index.html" target="_blank" rel="noopener">Open reader ↗</a><button data-save>Download story.js</button><button class="primary" data-push>Push to repo</button></div></header>
 <main>
 <div class="row"><nav aria-label="Story editor"><button>Characters</button><button>Preview</button></nav><div id="status" role="status">Loading story.js…</div></div>
@@ -77,6 +78,7 @@ dialog::backdrop{background:#24271f66}
   <div class="row"><button id="dismiss" type="button">Cancel</button><button class="primary" id="confirm-push">Push to repo</button></div>
  </form>
 </dialog>
+<script src="transitions.js"></script>
 <script src="./story.js"></script>
 <script>
 'use strict';
@@ -196,8 +198,8 @@ function preview(){
    const path=route(last,true);
    let start;
    for(const name of path){
-     const transition=last===null?'':d[last].edges[name]?.trim();
-     const p=add(body,'p',(transition?transition+' ':'')+d[name].text,'prose');
+     const p=add(body,'p',null,'prose');
+     renderScene(p,d,last,name);
      if(!start)start=p;
      last=name
    }
