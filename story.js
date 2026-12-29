@@ -9,88 +9,88 @@ const story = {
   "Arthur": {
     "text": "Arthur was driving absentmindedly down the dark wooded road that led to his house when a moose suddenly appeared in his headlights. He swerved hard, avoiding the beast but not the large tree on the side of the road. The moose gave a disdainful snort and moved its large body slowly back into the woods.\n\nArthur had suffered some minor rugburn on his left arm due to the airbag, but his car was in much worse condition.",
     "edges": {
-      "Nell": "",
+      "Nell": "The woman who answered the phone at the towing company asked Arthur if he could give her a landmark. \"Well,\" he said, \"I can give you a very good description of a tree.\"",
       "Moose": ""
     }
   },
   "Nell": {
-    "text": "Nell pointed at the seat where the bridegroom had first met the bride. “I’ve got a photograph of Tom sitting there. I was trying to get the rain on the window, but the glass gave me his reflection instead. He was looking at May. She was looking at his reflection, too.” She turned to the newlyweds. “I asked Bert if he’d mind holding on a minute while I changed the film. You two were just coming into focus. I admit I took the old roll out rather slowly.” And when had she noticed that May kept losing a different umbrella on the bus? “When I got my contact sheets back. On Monday it had a wooden handle. On Wednesday it had a silver duck’s head. I made a little album. It’s in the parcel with the blue ribbon.”",
+    "text": "Nell operated the only tow truck in the county with a chandelier in it. It was a very small chandelier, designed for the dining room of a dollhouse, and she'd wired it to come on when you opened the passenger door.\n\nA man with a nasty red patch on his forearm climbed in beside her. He'd just put his car into a tree on the pond road.\n\n\"Jesus,\" he said, looking up.\n\n\"Wait till you see the bedrooms.\"\n\nHe laughed, which was the general idea. Then he burst into tears.\n\nNell shut off the engine.\n\n\"My wife had a baby today,\" he said.\n\n\"Something wrong with the baby?\"\n\n\"No. He's perfect.\"\n\nShe waited.\n\n\"I could have been dead before he knew me.\"\n\nNell reached across him and pulled the door shut. They sat in the dark for a while. Then he opened it about an inch.\n\n\"Could we leave this on?\"",
     "edges": {
-      "Felix": "Nell put the recorder into Felix’s outstretched hand.",
-      "Ida": "Nell leaned over the seat and gave Ida the microphone.",
-      "Bert": "Nell carried the recorder up the aisle to Bert."
+      "Felix": "The little light had cost Nell nothing. Her brother Felix had stolen it from a house he was being paid to burn down.",
+      "Ida": "When Nell was nine, a woman in white gloves had sat beside her like that for an hour on the steps of the funeral home. For the longest time Nell had thought the town paid her to go wherever there was a child who needed help.",
+      "Bert": "There were thirty-six little glass beads on that chandelier. The man who had put them back on after Nell hit a pothole had done the job under considerable magnification."
     }
   },
   "Felix": {
-    "text": "Felix remembered trying to help Tom dry his trousers on the number nine. “It was me Tom asked for a handkerchief. I’d only got a paper bag with a bun in it. He ate the bun out of politeness and sat on the bag.” That was the extent of his practical assistance when the bus broke down. “I went to fetch a mechanic. Well, I walked to the garage. It was shut for lunch, and when I looked back through the window of the bus they were still talking, so I had lunch too.” May asked when he’d worked out that she’d been leaving umbrellas behind on purpose. “About thirty seconds ago. I’ve brought you a wedding present that’s going to look very silly now. Mind you, it folds up small enough to go in a handbag.”",
+    "text": "Felix was down on his hands and knees in a field, blowing through a length of garden hose into the second story of a burning house.\n\n\"Get out of the picture, Felix.\"\n\nHe withdrew his head. The little house collapsed.\n\n\"Beautiful,\" said the director. \"Do we have another one?\"\n\n\"We have the school.\"\n\n\"Would anybody notice?\"\n\nFelix considered the question. \"We could take the bell off.\"\n\nThey took the bell off. At four in the morning, with the sun coming up behind the real school, they got a perfectly satisfactory shot of the old mill exploding.\n\nIt was Felix's first job in the movies. He was a little disappointed to discover, at the premiere, that the sound of the explosion had been supplied by somebody else. He'd made quite a good one himself, involuntarily, when a hot doorknob went down his shirt.",
     "edges": {
-      "Ida": "Felix slipped the loop of the recorder over Ida’s wrist.",
-      "Leon": "Felix handed the machine back over his shoulder to Leon.",
-      "June": "Felix held the microphone out for June."
+      "Ida": "A woman in the front row recognized the school immediately. For thirty-one years she had stood outside it in a fluorescent orange vest.",
+      "Leon": "The doctor who’d treated the burn kept the little brass doorknob in a jar on his desk. Most of his patients these days were too preoccupied with the business of having a baby to ask him about it.",
+      "June": "The explosion you hear in the movie is a recording of a filing cabinet falling down the back stairs of the local radio station. The woman responsible still has the dented bottom drawer."
     }
   },
   "Ida": {
-    "text": "Ida remembered the day May’s dripping umbrella ruined Tom’s trousers. “May offered to pay for the cleaning. He said she could write her address on the bag. Then they both went very quiet. I lent them my pen.” She fished a pen out of her handbag and held it up for the newlyweds to see. “I ought to tell you about that pen. It was empty. I had a perfectly good one in my other pocket, but I thought it would do them good to learn each other’s addresses by heart.” When had she realised that May wanted to go back on the bus for her lost umbrella? “When May asked me how to get indelible ink out of the silk. She’d written her address inside the first one. By then she was rather anxious somebody might return it.”",
+    "text": "Ida stepped out into the road with her STOP sign and brought a cement mixer, a school bus and eleven private automobiles to a halt.\n\n\"Go ahead, honey.\"\n\nThe little girl on the curb shook her head.\n\nIda went back to get her.\n\n\"What's the matter?\"\n\n\"I like it when you do that.\"\n\n\"Do what?\"\n\n\"Make them all stop.\"\n\nIda looked down the line of cars. A man in a convertible was making an elaborate study of his wristwatch.\n\n\"Want to try?\"\n\nThe little girl took the pole in both hands. The sign wobbled a little, then steadied. In the cab of the cement mixer a big man with a beard took his hands off the wheel and put them up over his head.\n\nForty years later, when the two women met in the supermarket, he was the part they both remembered.",
     "edges": {
-      "Leon": "Ida nudged her brother Leon and handed him the recorder.",
-      "Rose": "Ida turned the little grille towards Rose.",
-      "Otto": "Ida passed the machine between the seats to Otto."
+      "Leon": "The man in the convertible had eventually got out and helped them across. In the photograph the little girl’s mother took, you can just make out the name on his hospital badge. Even then Dr. Leon was in the habit of looking at his watch.",
+      "Rose": "The little girl grew up to own a restaurant. On particularly busy Saturday nights she could still stop a man carrying six plates with the flat of her hand.",
+      "Otto": "The driver of the cement mixer gave up driving shortly after that. He kept a copy of the photograph in his wallet in case anybody ever asked him what he’d done before he became a locksmith."
     }
   },
   "Leon": {
-    "text": "Leon could still hear the silence in which the bride and groom had introduced themselves. “The engine fell silent just by the bakery. You could hear every word in the bus. The young man said, ‘I’m Tom,’ and twelve of us suddenly found something of tremendous interest out in the rain.” He felt in his waistcoat pocket. “I started a collection for a cab. Every time I got to the front I counted it out and announced we were sixpence short. I’ve still got the sixpence, if anybody wants it.” May wanted to know when he’d first suspected that the umbrellas left on the bus were a pretext for meeting again. “When I saw Tom get on carrying one of his own. He slid it under the seat beside hers. I thought, good Lord, they’re nesting.”",
+    "text": "Dr. Leon had planned to tell his wife over dinner. Instead he told her on the back porch, while she was trying to get a picture of a moose eating the water lilies.\n\n\"I handed in my resignation this morning.\"\n\n\"Good,\" said his wife. \"Hold this.\"\n\nShe gave him the lens cap.\n\nHe'd expected a little more resistance. He'd spent the better part of the afternoon working out how much they'd have to live on.\n\n\"There's something I ought to tell you, too,\" she said. \"You remember all those times at dinner parties when your beeper went off and you had to call the hospital?\"\n\n\"Yes.\"\n\n\"Sometimes it was me. I'd go upstairs and use the extension.\"\n\nHe put the lens cap in his pocket.\n\n\"How often?\"\n\n\"Pretty much whenever the Hendersons showed slides.\"\n\n\"I know, Margaret. That’s why I used to wait for you at the end of the block.\"\n\nShe lowered the camera. \"Then why did you always make me run?\"\n\nHe took the camera from her and through the little square of glass watched the moose chew.\n\n\"I liked seeing you in such a hurry to get to me.\"",
     "edges": {
-      "Rose": "Leon tilted the recorder towards Rose.",
-      "Bert": "Leon took the machine up to the driver’s seat and handed it to Bert.",
-      "Sylvie": "Leon reached across the aisle to give Sylvie a turn."
+      "Rose": "They made it to the restaurant just as Rose was turning the sign to CLOSED. She let them in anyway. She had news of her own, and she’d been dying to tell somebody since breakfast. She told them the story twice.",
+      "Bert": "The doctor’s favorite hiding place was the alley beside the watch repair shop. He’d had to find a new one after a peculiar incident involving a parked car.",
+      "Sylvie": "At the hospital switchboard there was a woman who could have explained to the doctor, down to the last digit, where those calls had come from. She had a good ear for a practical joke."
     }
   },
   "Rose": {
-    "text": "Rose took off her glasses to get a better look at her new son-in-law. “I was sitting behind my daughter. I know exactly when May took a fancy to him. She took off her glasses to clean them and put them straight back on without cleaning them.” She polished the lenses on her sleeve. “I had a word with Bert. I said, ‘That girl of mine has been going to work on this bus for three years and this is the first time she’s ever missed her stop. Don’t spoil it.’” May asked how long her mother had known about the stock of umbrellas she kept by the front door. “Oh, quite early on. We had a very small hall in those days. There are certain domestic arrangements a girl can’t keep from her mother.”",
+    "text": "Rose was scraping the butter off a piece of toast when the man at table six asked her to marry him.\n\n\"Did you hear me?\" he said.\n\n\"Yes. I'm thinking.\"\n\nHe'd been coming to her restaurant every morning for nineteen years. He ordered two eggs over easy, whole wheat toast, no butter. For nineteen years the cook had buttered his toast and Rose had scraped it off.\n\n\"Would I have to move?\" she asked.\n\n\"No.\"\n\n\"Would you?\"\n\n\"I wouldn't think so.\"\n\n\"All right.\"\n\nShe put his breakfast down and went into the kitchen.\n\n\"You can quit buttering his toast now.\"\n\nThe cook put down his spatula. \"Thank Christ. Did he do it or did you?\"",
     "edges": {
-      "Bert": "Rose held the recorder where Bert could speak into it.",
-      "June": "Rose put the machine on June’s lap.",
-      "Pip": "Rose lowered the microphone to Pip’s height."
+      "Bert": "Her fiancé paid at the register, put a piece of toast in his breast pocket and went next door to open his watch repair shop.",
+      "June": "Rose called her sister at the radio station. \"You can tell people,\" she said, \"but for God’s sake cover up the microphone first.\"",
+      "Pip": "The only other witness to the proposal was a small boy under table five. Rose had lent him a flashlight. He found six cents and a chickpea. Later that day, across the street, he did considerably better."
     }
   },
   "Bert": {
-    "text": "Bert pointed through the windscreen at the spot where he’d stopped the bus the day May met Tom. “I remember the precise spot. Third drain past the bakery door. Same one we’re beside now. I pulled in, put the brake on and hung the little OUT OF SERVICE board in the windscreen. Lovely bit of signwriting on that board.” The bride asked what had gone wrong with the engine. “Nobody seems to appreciate the difficulty of keeping a perfectly sound diesel engine out of action in the presence of eleven amateur mechanics. I had to entrust the key to a minor.” His only regret concerned the umbrellas May kept leaving on the bus. “Every blessed evening I had to fill in a lost property slip. On the fifth one, under ‘Where found’, I put ‘In its usual place’. The inspector sent it back.”",
+    "text": "Bert had repaired the town clock on the understanding that he was to receive the old mechanism in lieu of payment. He hadn't appreciated how much of the old mechanism there was.\n\nThe works occupied the greater part of his bedroom. A cable ran out the window to a three-hundred-pound weight that descended very slowly into the alley beside his watch repair shop.\n\nAt a quarter past two on Thursday morning the clock stopped.\n\nBert put on his slippers and went downstairs. A man was standing on the hood of a car, supporting the weight on his shoulders.\n\n\"How long have you been holding that?\" Bert asked.\n\n\"Since about ten after.\"\n\n\"Quarter after,\" said Bert.\n\n\"Whatever you say. Would you mind getting my car out from under it?\"",
     "edges": {
-      "June": "Bert passed the recorder round the partition to June.",
-      "Otto": "Bert stretched out an arm and Otto took the recorder.",
-      "Vera": "Bert handed the machine down to Vera."
+      "June": "The man in the alley was the engineer at the local radio station. By breakfast the following morning he’d have to put the town back on time all over again.",
+      "Otto": "Bert needed somebody who knew how to lift three hundred pounds in a confined space. He called the man who’d installed the safe in the shop.",
+      "Vera": "From his bedroom Bert could see the illuminated clock on the hospital across the street. Just behind the six, in the delivery room, a woman was having a very hard time getting a minute to go by."
     }
   },
   "June": {
-    "text": "June could date the beginning of the courtship to within a few minutes of the first batch coming out of the oven. “My bread was still warm. You could see the steam coming out of the top of my shopping bag. Tom asked May if she could smell toast. Those were the first words I heard him say to her.” She’d seen her opportunity when the bus stopped outside her bakery. “I went into the shop for tea. I brought thirteen cups out for fourteen people. There’s a limit to what you can do for a young couple without actually pushing their heads together.” As for the succession of umbrellas May left on the bus, June had helped disguise at least one of them. “May came into the bakery one morning and asked for a long paper bag. I said, ‘French loaf?’ She said, ‘No, I’d rather he didn’t see what I’ve brought this time.’”",
+    "text": "At six minutes to eight every morning June put on a record that lasted exactly six minutes and went downstairs to get a cup of coffee.\n\nOn Friday she got back to the studio to find that the record had been skipping. A considerable number of people had been getting dressed to the words \"in your arms, in your arms, in your arms.\"\n\nShe lifted the needle.\n\n\"Eight o'clock,\" she said, and looked at the clock.\n\nIt was eight seventeen.\n\nFor reasons she was never able to explain to the station manager, she decided to make up the difference a minute at a time.\n\nShe'd got it down to eleven minutes when a man called from the station parking lot.\n\n\"June, I can see you through the window.\"\n\nShe waved.\n\n\"Now turn around,\" he said, \"and look at that nice big clock behind you.\"",
     "edges": {
-      "Otto": "June wiped a crumb off the microphone and passed it to Otto.",
-      "Sylvie": "June eased the strap off her thumb and gave the recorder to Sylvie.",
-      "Arthur": "June reached across the aisle to Arthur, who took the machine in both hands."
+      "Otto": "Before she went off the air June apologized to anyone who’d been kept waiting. In the basement of the public library a man with his ear against a steel door accepted her apology.",
+      "Sylvie": "One of June’s listeners had two clocks in front of her, one on the wall and one on the switchboard. She was quite prepared to believe that all three times were correct.",
+      "Arthur": "That evening June took a call from a deliriously happy man who wanted to hear the record that had been playing when his son was born. She played the whole thing for him, skips and all. He was still humming it when he left the hospital parking lot."
     }
   },
   "Otto": {
-    "text": "Otto had been sitting just behind Tom when he first spoke to May on the number nine. “At the time I was a little hard of hearing. I distinctly remember thinking what a funny place to propose. I’ve since been told the question was ‘Do you come this way often?’” He’d done what he could to prolong the conversation. “I had my watch out. Every ten minutes Bert asked me the time, and every ten minutes I said ‘Quarter past.’ There was nothing wrong with the watch.” What puzzled him was the expense of leaving a fresh umbrella on the bus every morning. “I found a price ticket inside one. I shan’t say how much. But at the rate those two were going through them, a taxi would have been cheaper.”",
+    "text": "Otto had been called in to open a safe in the basement of the public library. He'd installed it himself forty years earlier, shortly after giving up driving a cement mixer. He'd even written the combination down.\n\n\"Where?\" asked the librarian.\n\n\"In a book.\"\n\n\"Which book?\"\n\n\"That's what I'm trying to remember.\"\n\n\"Was it a good book?\"\n\n\"It was a damn good book. I read it six times.\"\n\nShe disappeared into the stacks and returned with a battered copy of How to Improve Your Memory.\n\nOtto opened it inside the back cover. There, in his own handwriting, were three numbers.\n\n\"How the hell did you know?\"\n\n\"You come in here every couple of years and ask me to put it somewhere you'll be sure to find it.\"\n\nShe took a pencil from behind her ear and made a seventh little mark next to his name.",
     "edges": {
-      "Sylvie": "Otto held the recorder out and Sylvie took it.",
-      "Pip": "Otto let Pip hold the machine, keeping one finger under it for safety.",
-      "Nell": "Otto passed the microphone across to Nell."
+      "Sylvie": "There was a fourth number penciled in the margin. Otto tried it on the library phone and got the hospital.",
+      "Pip": "Inside the safe, quite alone on a little square of green felt, lay a library card. The librarian sighed. She had issued its owner three replacements that summer. He was forever finding things and forever losing them.",
+      "Nell": "The safe had to go, locked or unlocked. Getting it up the basement stairs was going to require a winch. Otto knew a woman who had one on the back of her truck."
     }
   },
   "Sylvie": {
-    "text": "Sylvie explained how a taxi driver had come to witness the first meeting of Tom and May on a bus. “My cab was in the garage that week. I’d forgotten how lovely it is on a bus when it rains. You can turn right round and look at the people behind you without killing anybody.” When the bus stopped, the couple were getting on so well that she took precautions. “I could have had a car there in four minutes. I did ring the office. I said, ‘If anybody calls for a cab outside the bakery, tell them we’re snowed under.’ It was the middle of July.” The business of the missing umbrellas had amused her particularly. “I saw May walking to the bus stop in a downpour with a perfectly good umbrella tucked under her coat. Well, nobody likes to leave a wet one on a nice clean seat.”",
+    "text": "The first time Sylvie answered the phone at the hospital and heard her own voice asking for the maternity ward, she put the call through without comment.\n\nThe second time, she said, \"Who is this?\"\n\nThere was a pause.\n\n\"Who is this?\" said the voice.\n\nSylvie took off her headset. She'd worked a double shift and had eaten nothing since breakfast but the better part of a roll of antacids.\n\n\"Say something I haven't said,\" she suggested.\n\n\"You still do that awful thing with your bottom lip.\"\n\nSylvie stood up.\n\nAcross the lobby, in the glass phone booth, her twin sister was laughing so hard she had to put the receiver down. She'd come all the way from Vancouver to surprise her. Sylvie caught sight of her own reflection in the glass and let go of her bottom lip.",
     "edges": {
-      "Pip": "Sylvie put the recorder carefully into Pip’s hands.",
-      "Vera": "Sylvie held the microphone out to Vera.",
-      "Felix": "Sylvie passed the machine to Felix on the seat behind her."
+      "Pip": "By this time there was a small, indignant face at the glass. The boy waiting to use the phone had a piece of rather urgent business to transact.",
+      "Vera": "Once she’d got her breath back, Sylvie’s sister explained that she really did want the maternity ward. Her daughter Vera was upstairs, and by the sound of things she’d got there just in time.",
+      "Felix": "The girls had done a very good imitation of one another since childhood. Their younger brother Felix could do both of them, a screen door and a small gasoline engine that wouldn’t start."
     }
   },
   "Pip": {
-    "text": "Pip’s earliest memory of the bridegroom was the sound of his trousers coming unstuck from a damp seat on the bus. “I was only three. I remember a big brown paper bag making a noise when the man got up. Mum says I laughed so hard I had to be taken off the bus.” As for the delay that had given Tom and May time to get acquainted, Pip offered to demonstrate. “I had the key for a bit. Bert gave it to me to play with. I put it down the side of the seat. You can still get your hand down there if you’re nine.” Even at three, Pip had guessed where May got her apparently inexhaustible supply of umbrellas. “I knew when I saw all the handles sticking out of the chimney pot in Rose’s hall. I pulled one out and all the others went down a bit, like the straws in the café.”",
+    "text": "Pip had found a man's wedding ring on the floor of the hospital cafeteria. He'd had the man paged and was now trying to establish, over the phone, what constituted a reasonable reward.\n\n\"Well, what would it cost to get another one?\" he asked the man at the other end of the phone.\n\n\"About two hundred dollars, I guess.\"\n\n\"And how much money have you got?\"\n\n\"On me? Four dollars.\"\n\nPip considered this.\n\n\"Have you got anything else?\"\n\nThere was a jingling sound as the man went through his pockets.\n\n\"A little screwdriver. Two cough drops. A key to a boat I don't have anymore.\"\n\n\"Does it say on it what kind of boat?\"\n\n\"No.\"\n\n\"Good,\" said Pip. \"I'll take the key.\"\n\nHe'd been afraid it was going to be a rowboat. Now it could be anything he liked.",
     "edges": {
-      "Vera": "Pip lifted the machine up to Vera.",
-      "Arthur": "Pip passed the recorder to Arthur, taking great care to keep the reels turning.",
-      "Ida": "Pip held the microphone up for Ida."
+      "Vera": "It was on his way to the maternity ward that Pip had found the ring. At the time, on the other side of a pair of swinging doors, his aunt was having considerable trouble with the hand it belonged to.",
+      "Arthur": "Pip exchanged the ring for the key at the hospital exit. The man pocketed his two cough drops, thanked him and went out to his car.",
+      "Ida": "Pip’s grandmother used to let him use the bathtub for his more ambitious naval engagements. He found her in the hall looking at an old photograph of herself in an orange vest."
     }
   },
   "Moose": {
