@@ -7,11 +7,10 @@ const story = {
     }
   },
   "Arthur": {
-    "text": "Arthur was driving absentmindedly down the dark wooded road that led to his house when a moose suddenly appeared in his headlights. ",
+    "text": "Arthur was driving absentmindedly down the dark wooded road that led to his house when a moose suddenly appeared in his headlights. He swerved hard, avoiding the beast but not the large tree on the side of the road. The moose gave a disdainful snort and moved its large body slowly back into the woods.\n\nArthur had suffered some minor rugburn on his left arm due to the airbag, but his car was in much worse condition.",
     "edges": {
-      "Nell": "Arthur turned the recorder towards his daughter Nell.",
-      "Felix": "Arthur let Felix untwist the strap and take the machine.",
-      "Rose": "Arthur offered the recorder to Rose across the aisle."
+      "Nell": ".",
+      "Moose": "."
     }
   },
   "Nell": {
@@ -92,6 +91,12 @@ const story = {
       "Vera": "Pip lifted the machine up to Vera.",
       "Arthur": "Pip passed the recorder to Arthur, taking great care to keep the reels turning.",
       "Ida": "Pip held the microphone up for Ida."
+    }
+  },
+  "Moose": {
+    "text": "The moose was thinking about walking to a certain pond where he had found some tasty water lilies. He was hungry. He was always hungry.\n\nHe wandered in the moonlight to the banks of the small duck pond.",
+    "edges": {
+      "Leon": "Dr. Leon had just finished his shift at the hospital and was now enjoying a glass of wine on his back porch when he spotted the large animal in his backyard.\n"
     }
   }
 };
