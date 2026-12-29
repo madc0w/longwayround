@@ -1,13 +1,13 @@
 const story = {
   "Vera": {
-    "text": "Vera locked her gaze on her husband Arthur.\n\n\"You are crushing my hand,\" she said very deliberately through gritted teeth.\n\n\"Oh! Sorry,\" said Arthur, loosening his grip.\n\n\"Now... push!\" commanded Dr. Leon. Vera screamed, and her screaming was soon joined by that of a healthy baby boy.\n\n\"Congratulations,\" said Dr. Leon, somewhat unenthusiastically, checking his watch. This couple's once-in-a-lifetime was his daily routine. His mind was elsewhere.\n",
+    "text": "Vera locked her gaze on her husband Arthur.\n\n\"You are crushing my hand,\" she said very deliberately through gritted teeth.\n\n\"Oh! Sorry,\" said Arthur, loosening his grip.\n\n\"Now... push!\" commanded Dr. Leon. Vera screamed, and her screaming was soon joined by that of a healthy baby boy. Arthur looked into the squinting eyes of the wrinkled bundle of flesh that was his first child.\n\n\"Congratulations,\" said Dr. Leon, somewhat unenthusiastically, checking his watch. This couple's once-in-a-lifetime was his daily routine. His mind was elsewhere.\n",
     "edges": {
-      "Arthur": "Arthur looked into the squinting eyes of the wrinkled bundle of flesh that was his first child.",
+      "Arthur": "That evening, Arthur kissed Vera and his new baby boy Bobby good night and drove home from the hospital.",
       "Leon": "Dr. Leon was thinking about the dinner date he had planned with his wife, and what he had to tell her."
     }
   },
   "Arthur": {
-    "text": "Arthur ran a thumb along the crease of his wedding trousers. “I remember the young fellow getting on in a good blue suit and sitting straight down in the wet. I thought, there goes the crease. My daughter says I have no feeling for romance.” He glanced at Tom. “I told him the stain would dry if he sat still. He believed me because I’d been a tailor for forty years. In point of fact it would have dried considerably faster if he’d stood up.” When had he begun to suspect that May was wetting the seat on purpose? “The first dry morning. I’d pressed the lad’s trousers specially and he came in that evening with the selfsame crescent on the seat. I asked him if it was going to be a regular thing.”",
+    "text": "Arthur was driving absentmindedly down the dark wooded road that led to his house when a moose suddenly appeared in his headlights. ",
     "edges": {
       "Nell": "Arthur turned the recorder towards his daughter Nell.",
       "Felix": "Arthur let Felix untwist the strap and take the machine.",
