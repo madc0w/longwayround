@@ -1,6 +1,6 @@
 const story = {
   "Vera": {
-    "text": "ooooooooooo Vera balanced the recorder on her accordion. “I was coming back from my accordion lesson. May was in the front seat with a wet umbrella between her knees. Every time we turned left, a little river ran down the aisle.” She pressed a key to demonstrate the sound of the bus coming to a stop. “I can account for three minutes. Somebody asked me to play something while we waited. I played a waltz. The other fifty-four minutes I’m afraid you’ll have to divide up amongst yourselves.” Asked when she’d spotted May tying the umbrella to the bus, Vera didn’t hesitate. “The second week. She used to give the strap a couple of turns round the handrail before she got off. I recognised the knot. It’s how I secure the accordion on a bend.”",
+    "text": "Vera locked her gaze on her husband Arthur.\n\n\"You are crushing my hand,\" she said through gritted teeth.\n\n\"Oh! Sorry,\" said Arthur, loosening his grip.\n\n\"Now... push!\" commanded Dr. Leon. Vera screamed, and her screaming was soon joined by that of a healthy baby boy.\n\n",
     "edges": {
       "Arthur": "Vera held the microphone under Arthur’s chin.",
       "Nell": "Vera passed the machine over the seat to Nell.",
