@@ -1,10 +1,9 @@
 const story = {
   "Vera": {
-    "text": "Vera locked her gaze on her husband Arthur.\n\n\"You are crushing my hand,\" she said through gritted teeth.\n\n\"Oh! Sorry,\" said Arthur, loosening his grip.\n\n\"Now... push!\" commanded Dr. Leon. Vera screamed, and her screaming was soon joined by that of a healthy baby boy.\n\n",
+    "text": "Vera locked her gaze on her husband Arthur.\n\n\"You are crushing my hand,\" she said very deliberately through gritted teeth.\n\n\"Oh! Sorry,\" said Arthur, loosening his grip.\n\n\"Now... push!\" commanded Dr. Leon. Vera screamed, and her screaming was soon joined by that of a healthy baby boy.\n\n\"Congratulations,\" said Dr. Leon, somewhat unenthusiastically, checking his watch. This couple's once-in-a-lifetime was his daily routine. His mind was elsewhere.\n",
     "edges": {
-      "Arthur": "Vera held the microphone under Arthur’s chin.",
-      "Nell": "Vera passed the machine over the seat to Nell.",
-      "Leon": "Vera drew in her elbows to let Leon take a turn."
+      "Arthur": "Arthur looked into the squinting eyes of the wrinkled bundle of flesh that was his first child.",
+      "Leon": "Dr. Leon was thinking about the dinner date he had planned with his wife, and what he had to tell her."
     }
   },
   "Arthur": {
