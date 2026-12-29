@@ -9,8 +9,8 @@ const story = {
   "Arthur": {
     "text": "Arthur was driving absentmindedly down the dark wooded road that led to his house when a moose suddenly appeared in his headlights. He swerved hard, avoiding the beast but not the large tree on the side of the road. The moose gave a disdainful snort and moved its large body slowly back into the woods.\n\nArthur had suffered some minor rugburn on his left arm due to the airbag, but his car was in much worse condition.",
     "edges": {
-      "Nell": ".",
-      "Moose": "."
+      "Nell": "",
+      "Moose": ""
     }
   },
   "Nell": {
